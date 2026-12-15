@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<!--
+  ЭРИВАНСКАЯ ПЛОЩАДЬ · 13 (26) ИЮНЯ 1907 · ЕДИНЫЙ САМОДОСТАТОЧНЫЙ ЛИСТ
+  Сохраните как index.html. Фотографии подключаются двумя способами:
+  1) автоматически, если рядом лежат p1.jpg…p5.jpg (или p1.jpeg/png/webp, 1.jpg, foto1.jpg, img/p1.jpg);
+  2) кнопкой «Подключить 5 фото…» / перетаскиванием файлов на план / кликом по пустой пластинке.
+  Подключённые фото запоминаются в браузере и переживают перезагрузку.
+  Контроль целостности: внизу строка «· конец листа ·», в коде метка FOTO-END.
+-->
+<html lang="ru" data-theme="paper" data-grain="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Эриванская площадь · 13 (26) июня 1907 · план с фотопластинками</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --bg:#EFE2C8;--surface:#F8EFDC;--surface2:#F0E2C6;
+  --ink:#27190D;--muted:#6E5A40;--line:#D3BE9C;--line2:#B99F78;
+  --gold:#A9761C;--goldB:#D9A441;--crimson:#A31621;--crimsonB:#C22736;
+  --teal:#1F6E60;--amber:#B98A26;--blue:#2F5D9E;--slate:#7A7264;--navy:#33415C;--red:#B3202E;--steel:#5A6B7A;
+  --ok:#1F6E60;--warn:#B98A26;--danger:#B3202E;--info:#2F5D9E;
+  --track:#DCC9A6;--thumb:#A31621;--thumbH:#C22736;
+  --scrim:rgba(30,20,10,.72);--shadow:0 14px 40px rgba(60,40,15,.18);
+  --sep:.22;--grain:.38;
+}
+:root[data-theme="ink"]{
+  --bg:#141010;--surface:#221A18;--surface2:#2A201C;
+  --ink:#F0E3C8;--muted:#B5A184;--line:#3D2E26;--line2:#574234;
+  --gold:#E4B45A;--goldB:#F2C96B;--crimson:#E85D6F;--crimsonB:#F27382;
+  --teal:#43B39F;--amber:#E3A93F;--blue:#6FA3E8;--slate:#9A8F7C;--navy:#8FA3C8;--red:#F07080;--steel:#8FA3B8;
+  --ok:#43B39F;--warn:#E3A93F;--danger:#F07080;--info:#6FA3E8;
+  --track:#33261F;--thumb:#E85D6F;--thumbH:#F2C96B;
+  --scrim:rgba(0,0,0,.8);--shadow:0 18px 50px rgba(0,0,0,.55);--grain:.24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PT Serif',Georgia,serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(900px 520px at 88% -6%,rgba(163,22,33,.07),transparent 60%),
+             radial-gradient(760px 520px at -8% 102%,rgba(31,110,96,.08),transparent 60%),
+             repeating-linear-gradient(0deg,transparent 0 27px,rgba(110,90,64,.09) 27px 28px)}
+:root[data-theme="ink"] body::before{
+  background:radial-gradient(760px 480px at 12% 6%,rgba(232,93,111,.13),transparent 62%),
+             radial-gradient(820px 560px at 88% 88%,rgba(67,179,159,.10),transparent 62%),
+             radial-gradient(560px 400px at 70% 18%,rgba(228,180,90,.06),transparent 60%)}
+body::after{content:"";position:fixed;inset:-40%;z-index:60;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme="ink"] body::after{mix-blend-mode:overlay}
+:root[data-grain="0"] body::after{display:none}
+::selection{background:var(--crimson);color:var(--surface)}
+*{scrollbar-width:thin;scrollbar-color:var(--thumb) var(--track)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--track);border-radius:8px}
+::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:8px;border:2px solid var(--track)}
+::-webkit-scrollbar-thumb:hover{background:var(--thumbH)}
+::-webkit-scrollbar-corner{background:transparent}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--goldB);outline-offset:2px;border-radius:4px}
+header{position:relative;z-index:1;padding:24px 28px 14px;border-bottom:1px solid var(--line);background:var(--surface);animation:drop .7s var(--ease) both}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.kicker{font-family:'PT Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--crimson);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:2px;background:var(--crimson)}
+h1{font-family:'Old Standard TT',serif;font-weight:700;font-size:clamp(26px,3.6vw,44px);margin:9px 0 7px;letter-spacing:-.5px}
+h1 em{color:var(--crimson)}
+.sub{font-size:13.5px;color:var(--muted);max-width:110ch;line-height:1.6}
+.sub b{color:var(--ink)}
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:268px minmax(0,1fr) 330px;gap:15px;padding:16px 22px 8px;max-width:1760px;margin:0 auto;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow);animation:rise .8s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.panel h3{font-family:'PT Mono',monospace;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--crimson);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.panel h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 9px var(--ok);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.col{display:flex;flex-direction:column;gap:13px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:2px}
+.cg{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.cg:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.cg h4{font-family:'PT Mono',monospace;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.crow{margin-bottom:9px}
+.crow .lr{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}
+.crow output{font-family:'PT Mono',monospace;font-size:11px;color:var(--gold)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:19px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--crimson),var(--goldB))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--surface);border:3px solid var(--crimson);margin-top:-5.5px;transition:transform .15s,border-color .15s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2);border-color:var(--goldB)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--crimson),var(--goldB))}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--surface);border:3px solid var(--crimson)}
+.swrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px}
+.sw{width:38px;height:21px;border-radius:11px;background:var(--track);border:1px solid var(--line2);position:relative;transition:.25s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--muted);transition:.25s var(--ease)}
+.sw[aria-checked="true"]{background:var(--crimson);border-color:var(--crimson)}
+.sw[aria-checked="true"]::after{left:19px;background:var(--goldB)}
+.lay{display:flex;gap:8px;align-items:center;font-size:12.5px;margin-bottom:6px;cursor:pointer}
+.lay input{accent-color:var(--crimson);width:15px;height:15px;flex:none}
+.btnrow{display:flex;gap:7px;margin-top:4px}
+.btn{flex:1;font-family:'PT Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line2);border-radius:8px;background:var(--surface2);padding:8px 6px;transition:.2s}
+.btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.pr{background:var(--crimson);border-color:var(--crimson);color:var(--surface)}
+.btn.pr:hover{background:var(--crimsonB);color:var(--surface);box-shadow:0 6px 16px rgba(163,22,33,.35)}
+:root[data-theme="ink"] .btn.pr{color:#1a1112}
+.steps{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto;padding-right:4px}
+.step{display:flex;gap:8px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:7px 9px;font-size:12px;line-height:1.42;transition:.2s}
+.step:hover{border-color:var(--gold)}
+.step.on{border-color:var(--crimson);background:var(--surface);box-shadow:inset 3px 0 0 var(--crimson)}
+.step b{font-family:'PT Mono',monospace;font-size:10px;color:var(--crimson);flex:none;margin-top:1px}
+.stage{background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:11px;box-shadow:var(--shadow);position:relative;animation:rise .8s .1s var(--ease) both}
+.stage.dragover{outline:3px dashed var(--goldB);outline-offset:-6px}
+.corner{position:absolute;width:15px;height:15px;border-color:var(--gold);border-style:solid;opacity:.85;pointer-events:none;z-index:3}
+.corner.tl{top:5px;left:5px;border-width:2px 0 0 2px}.corner.tr{top:5px;right:5px;border-width:2px 2px 0 0}
+.corner.bl{bottom:5px;left:5px;border-width:0 0 2px 2px}.corner.br{bottom:5px;right:5px;border-width:0 2px 2px 0}
+.stage-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:9px;padding:0 4px}
+.stage-head h2{font-family:'Old Standard TT',serif;font-size:20px;font-weight:700}
+#zoomRead{margin-left:auto;font-family:'PT Mono',monospace;font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.stage-wrap{overflow:auto;max-height:78vh;border:1px dashed var(--line);border-radius:6px;background:var(--bg);padding:6px}
+#planBox{position:relative;width:100%;min-width:860px}
+#plan{display:block;width:100%;height:auto}
+#plan text{user-select:none}
+#plan .obj{cursor:pointer;transition:opacity .3s}
+#plan .obj.dim{opacity:.16}
+#plan .obj.hot rect,#plan .obj.hot path,#plan .obj.hot polygon,#plan .obj.hot line,#plan .obj.hot circle{stroke:var(--goldB);stroke-width:3.4}
+#plan .obj.hot{filter:drop-shadow(0 0 7px rgba(217,164,65,.65))}
+#blastG,#radiusG{transition:opacity .6s var(--ease)}
+#radiusG circle{animation:dash 26s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-300}}
+#pins{position:absolute;inset:0;pointer-events:none;z-index:2}
+.pin{position:absolute;pointer-events:auto;background:#FBF6E8;padding:6px 6px 4px;border:1px solid #C9B48D;box-shadow:0 10px 26px rgba(40,26,10,.35);transform:rotate(var(--rot,0deg));transition:transform .35s var(--ease),box-shadow .25s;animation:pinIn .8s var(--ease) both;cursor:zoom-in}
+:root[data-theme="ink"] .pin{background:#2E241E;border-color:#574234}
+@keyframes pinIn{from{opacity:0;transform:rotate(var(--rot,0deg)) scale(.7) translateY(-16px)}}
+.pin:hover{transform:rotate(0deg) scale(1.04);box-shadow:0 16px 40px rgba(40,26,10,.45);z-index:6}
+.pin .pimg{position:relative;overflow:hidden;background:#141010;aspect-ratio:3/2}
+.pin img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(var(--sep)) contrast(1.04)}
+.pin .pcap{font-family:'PT Mono',monospace;font-size:8.5px;letter-spacing:.6px;color:#6E5A40;padding:4px 2px 2px;line-height:1.35;text-transform:uppercase}
+:root[data-theme="ink"] .pin .pcap{color:#B5A184}
+.pin .pcap b{color:var(--crimson)}
+.ph-miss{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(45deg,#E8DCC2 0 8px,#F2E8D2 8px 16px);color:#6E5A40;text-align:center;padding:8px;cursor:pointer}
+:root[data-theme="ink"] .ph-miss{background:repeating-linear-gradient(45deg,#2A201C 0 8px,#33261F 8px 16px);color:#B5A184}
+.ph-miss svg{width:26px;height:20px;opacity:.8}
+.ph-miss .t{font-family:'PT Mono',monospace;font-size:9px;letter-spacing:.6px;line-height:1.4;text-transform:uppercase}
+.ph-miss .b{font-family:'PT Mono',monospace;font-size:9px;letter-spacing:.6px;color:var(--crimson);border:1px solid var(--crimson);border-radius:5px;padding:3px 7px;text-transform:uppercase}
+.hs{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--crimson);color:#F8EFDC;border:2px solid #F8EFDC;font-family:'PT Mono',monospace;font-size:11.5px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(163,22,33,.28);animation:hsp 2.6s infinite;transition:background .2s,color .2s;cursor:pointer;z-index:4}
+@keyframes hsp{50%{box-shadow:0 0 0 7px rgba(163,22,33,.12)}}
+.hs:hover,.hs.on{background:var(--goldB);color:var(--ink);border-color:var(--crimson)}
+.hs span{position:absolute;left:29px;top:-5px;white-space:nowrap;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:3px 8px;font-size:10.5px;font-weight:normal;opacity:0;pointer-events:none;transition:.16s;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:9}
+.hs:hover span,.hs.on span{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:9px 15px;margin-top:9px;padding:0 4px;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:17px;height:9px;border-radius:2px;flex:none}
+.chips{display:flex;gap:6px;margin:2px 0 9px}
+.chip{width:30px;height:24px;border-radius:6px;border:1.5px solid var(--line2);font-family:'PT Mono',monospace;font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.2s;cursor:pointer}
+.chip.ok{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.chip.bad{border-color:var(--danger);color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.hint{font-size:11.5px;line-height:1.55;color:var(--muted)}
+.hint b{color:var(--ink)}
+.card h4{font-family:'Old Standard TT',serif;font-size:18px;margin-bottom:6px;line-height:1.25}
+.card p{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.card .src{font-family:'PT Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:1px;margin-top:7px;display:block}
+.notes{font-size:11.5px;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;margin-top:10px}
+.notes b{color:var(--ink)}
+#lb{position:fixed;inset:0;z-index:80;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(3px)}
+#lb.open{display:flex}
+.lb-box{position:relative;max-width:1060px;width:100%;max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:14px;box-shadow:0 30px 90px rgba(0,0,0,.6);animation:rise .35s var(--ease) both}
+.lb-ph{position:relative;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#141010}
+.lb-ph img{width:100%;display:block;filter:sepia(var(--sep)) contrast(1.03)}
+.lb-cap{margin-top:9px;font-size:13px;line-height:1.55;color:var(--muted);font-style:italic}
+.lb-cap b{color:var(--ink);font-style:normal}
+.lb-cap .srcs{font-family:'PT Mono',monospace;font-size:10px;color:var(--gold);font-style:normal;display:block;margin-top:4px}
+.lb-notes{margin:10px 0 0 20px;font-size:13px;line-height:1.55;color:var(--muted)}
+.lb-notes li{margin-bottom:7px;cursor:pointer;border-radius:5px;padding:3px 7px;margin-left:-7px;transition:.18s}
+.lb-notes li:hover{background:var(--surface2)}
+.lb-notes li.on{background:var(--surface2);box-shadow:inset 3px 0 0 var(--crimson)}
+.lb-notes b{color:var(--ink)}
+.lb-notes .src{font-family:'PT Mono',monospace;font-size:9.5px;color:var(--gold)}
+#lbClose{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;background:var(--crimson);color:#F8EFDC;border:2px solid var(--surface);font-size:15px;z-index:5;transition:.2s}
+#lbClose:hover{background:var(--crimsonB);transform:rotate(90deg)}
+#toast{position:fixed;left:18px;bottom:18px;z-index:90;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--ok);border-radius:9px;padding:10px 14px;font-family:'PT Mono',monospace;font-size:11.5px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;max-width:340px}
+#toast.show{opacity:1;transform:none}
+#toast.warn{border-left-color:var(--warn)}
+footer{position:relative;z-index:1;padding:15px 28px 32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:var(--surface);line-height:1.65;margin-top:14px}
+.endline{text-align:center;font-family:'PT Mono',monospace;font-size:10.5px;letter-spacing:2px;color:var(--muted);padding:12px 0 4px}
+@media(max-width:1280px){.grid{grid-template-columns:250px minmax(0,1fr)}.col.right{grid-column:1/-1;position:static;max-height:none;flex-direction:row;flex-wrap:wrap}.col.right .panel{flex:1 1 320px}}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.col{position:static;max-height:none}.stage-wrap{max-height:none}.col.right{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Тифлис · 13 (26) июня 1907 · реконструкция + фотопластинки</div>
+  <h1>Эриванская площадь <em>в объективе современников</em></h1>
+  <p class="sub">Пять серебряно-желатиновых пластинок и открыток <b>приколоты прямо к плану</b> — в тех углах площади, откуда смотрел фотограф. Слой «Фотопластинки на плане» включает и убирает их; нумерованные точки подсвечивают тот же объект на схеме и открывают карточку; клик по пластинке увеличивает её. Если файлы не лежат рядом с листом — подключите их кнопкой справа или перетащите на план: лист запомнит их. Схема — по описаниям [А-82; Б-66] и плану 1913 г.; масштаб не картографический. Ныне — площадь Свободы, Тбилиси.</p>
+</header>
+
+<div class="grid">
+
+  <div class="col left">
+    <div class="panel">
+      <h3><span class="dot"></span>Пульт листа</h3>
+      <div class="cg">
+        <h4>План и пластинки</h4>
+        <div class="crow"><div class="lr"><label for="rZoom">Масштаб плана</label><output id="oZoom">100 %</output></div><input type="range" id="rZoom" min="0.6" max="1.8" step="0.05" value="1" autocomplete="off"></div>
+        <div class="crow"><div class="lr"><label for="rPin">Размер пластинок</label><output id="oPin">×1.00</output></div><input type="range" id="rPin" min="0.7" max="1.4" step="0.05" value="1" autocomplete="off"></div>
+        <div class="crow"><div class="lr"><label for="rLab">Кегль подписей</label><output id="oLab">×1.00</output></div><input type="range" id="rLab" min="0.7" max="1.5" step="0.05" value="1" autocomplete="off"></div>
+        <div class="crow"><div class="lr"><label for="rSep">Сепия пластинок</label><output id="oSep">22 %</output></div><input type="range" id="rSep" min="0" max="1" step="0.05" value="0.22" autocomplete="off"></div>
+        <div class="swrow"><label>Чернила (ночной архив)</label><button class="sw" id="swTheme" role="switch" aria-checked="false" aria-label="Тема чернила"></button></div>
+        <div class="swrow"><label>Зерно бумаги</label><button class="sw" id="swGrain" role="switch" aria-checked="true" aria-label="Зерно бумаги"></button></div>
+      </div>
+      <div class="cg">
+        <h4>Слои</h4>
+        <label class="lay"><input type="checkbox" data-lay="build" checked autocomplete="off"> Застройка и кварталы</label>
+        <label class="lay"><input type="checkbox" data-lay="trans" checked autocomplete="off"> Брусчатка и пути конки</label>
+        <label class="lay"><input type="checkbox" data-lay="attack" checked autocomplete="off"> Маршрут, боевики, взрыв</label>
+        <label class="lay"><input type="checkbox" data-lay="photo" checked autocomplete="off"> Фотопластинки на плане</label>
+      </div>
+      <div class="cg">
+        <h4>Хроника и действия</h4>
+        <div class="crow"><div class="lr"><label for="rSpeed">Скорость хроники</label><output id="oSpeed">×1.0</output></div><input type="range" id="rSpeed" min="0.5" max="3" step="0.1" value="1" autocomplete="off"></div>
+        <div class="btnrow">
+          <button class="btn pr" id="btnPlay">▶ Проиграть</button>
+          <button class="btn" id="btnReset">Сброс</button>
+        </div>
+        <div class="btnrow">
+          <button class="btn" id="btnScatter" title="Случайный наклон и сдвиг пластинок">Разбросать</button>
+          <button class="btn" id="btnPng" title="Схема без пластинок">PNG плана</button>
+        </div>
+        <div class="btnrow"><button class="btn" id="btnSvg" title="Схема без пластинок">SVG плана</button></div>
+      </div>
+    </div>
+    <div class="panel" style="animation-delay:.12s">
+      <h3>Хроника нападения</h3>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="stage-head">
+      <h2>План площади · пластинки приколоты к местам съёмки</h2>
+      <span id="zoomRead">100 %</span>
+    </div>
+    <div class="stage-wrap" id="stageWrap">
+      <div id="planBox">
+        <svg id="plan" viewBox="0 0 1000 780" role="img" aria-label="План Эриванской площади 1907 года с фотопластинками">
+          <defs>
+            <pattern id="basalt" width="14" height="10" patternUnits="userSpaceOnUse">
+              <rect width="14" height="10" fill="#E4D5B4"/>
+              <rect x="0" y="0" width="6.4" height="4.4" fill="#D8C6A0" stroke="#B99F78" stroke-width=".5"/>
+              <rect x="7" y="0" width="6.4" height="4.4" fill="#DCCBA6" stroke="#B99F78" stroke-width=".5"/>
+              <rect x="3.5" y="5" width="6.4" height="4.4" fill="#D8C6A0" stroke="#B99F78" stroke-width=".5"/>
+              <rect x="-3" y="5" width="6.4" height="4.4" fill="#DCCBA6" stroke="#B99F78" stroke-width=".5"/>
+              <rect x="10.5" y="5" width="6.4" height="4.4" fill="#D8C6A0" stroke="#B99F78" stroke-width=".5"/>
+            </pattern>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#27190D" stroke-width="1.6" opacity=".16"/>
+            </pattern>
+            <pattern id="tear" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <line x1="0" y1="0" x2="0" y2="9" stroke="#A31621" stroke-width="2.2" opacity=".5"/>
+            </pattern>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#A31621"/>
+            </marker>
+          </defs>
+          <rect width="1000" height="780" fill="#F4EAD3"/>
+          <g id="streets" opacity=".9">
+            <rect x="452" y="120" width="96" height="140" fill="#EADFC4"/>
+            <rect x="452" y="520" width="96" height="140" fill="#EADFC4"/>
+            <rect x="30" y="430" width="280" height="46" fill="#EADFC4"/>
+            <rect x="690" y="430" width="280" height="46" fill="#EADFC4"/>
+            <text x="170" y="458" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" fill="#6E5A40" letter-spacing="2">УЛИЦА БАРАТАШВИЛИ</text>
+            <text x="830" y="458" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" fill="#6E5A40" letter-spacing="2">УЛ. БОРИС-МЕЛИКОВА</text>
+          </g>
+          <g id="g-square" class="obj" data-lay="build" data-id="square">
+            <rect x="310" y="250" width="380" height="280" fill="url(#basalt)" stroke="#B99F78" stroke-width="2"/>
+            <text x="500" y="545" text-anchor="middle" font-family="Old Standard TT,serif" font-weight="700" font-size="17" fill="#27190D">ЭРИВАНСКАЯ ПЛОЩАДЬ</text>
+          </g>
+          <g id="g-konka" class="obj" data-lay="trans" data-id="konka">
+            <line x1="488" y1="130" x2="488" y2="650" stroke="#5A6B7A" stroke-width="2.4"/>
+            <line x1="512" y1="130" x2="512" y2="650" stroke="#5A6B7A" stroke-width="2.4"/>
+            <line x1="500" y1="130" x2="500" y2="650" stroke="#5A6B7A" stroke-width="13" stroke-dasharray="3 11" opacity=".45"/>
+            <path d="M488,452 C420,452 380,452 310,452" fill="none" stroke="#5A6B7A" stroke-width="2.4"/>
+            <path d="M512,464 C440,464 380,464 310,464" fill="none" stroke="#5A6B7A" stroke-width="2.4"/>
+            <text x="530" y="180" font-family="PT Mono,monospace" font-size="10.5" fill="#5A6B7A" letter-spacing="1">ПУТИ ТИФЛИССКОЙ КОНКИ</text>
+          </g>
+          <g id="g-build">
+            <g class="obj" data-lay="build" data-id="post">
+              <rect x="418" y="48" width="164" height="72" fill="#F0E2C6" stroke="#27190D" stroke-width="1.6"/>
+              <rect x="418" y="48" width="164" height="72" fill="url(#hatch)"/>
+              <text x="500" y="80" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" font-weight="bold" fill="#27190D">ПОЧТОВО-ТЕЛЕГРАФНАЯ</text>
+              <text x="500" y="96" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" font-weight="bold" fill="#27190D">КОНТОРА</text>
+            </g>
+            <g class="obj" data-lay="build" data-id="bank">
+              <rect x="418" y="660" width="164" height="72" fill="#F0E2C6" stroke="#27190D" stroke-width="1.6"/>
+              <rect x="418" y="660" width="164" height="72" fill="url(#hatch)"/>
+              <text x="500" y="690" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" font-weight="bold" fill="#27190D">ТИФЛИССКОЕ ОТДЕЛЕНИЕ</text>
+              <text x="500" y="706" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" font-weight="bold" fill="#27190D">ГОСБАНКА</text>
+            </g>
+            <g class="obj" data-lay="build" data-id="bazaar">
+              <rect x="318" y="262" width="58" height="256" fill="#E8D6B6" stroke="#27190D" stroke-width="1.6"/>
+              <rect x="318" y="262" width="58" height="256" fill="url(#hatch)"/>
+              <text x="347" y="392" text-anchor="middle" font-family="PT Mono,monospace" font-size="10.5" font-weight="bold" fill="#27190D" transform="rotate(-90 347 392)">ТОРГОВЫЕ РЯДЫ · СОЛДАТСКИЙ БАЗАР</text>
+            </g>
+            <g class="obj" data-lay="build" data-id="uprava">
+              <rect x="624" y="262" width="58" height="150" fill="#E8D6B6" stroke="#27190D" stroke-width="1.6"/>
+              <rect x="624" y="262" width="58" height="150" fill="url(#hatch)"/>
+              <text x="653" y="340" text-anchor="middle" font-family="PT Mono,monospace" font-size="10.5" font-weight="bold" fill="#27190D" transform="rotate(-90 653 340)">ГОРОДСКАЯ УПРАВА</text>
+            </g>
+            <g class="obj" data-lay="build" data-id="kavkaz">
+              <rect x="700" y="252" width="130" height="86" fill="#E8D6B6" stroke="#27190D" stroke-width="1.6"/>
+              <rect x="700" y="252" width="130" height="86" fill="url(#hatch)"/>
+              <text x="765" y="292" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" font-weight="bold" fill="#27190D">ГОСТИНИЦА «КАВКАЗ»</text>
+            </g>
+            <g class="obj" data-lay="build" data-id="hq">
+              <rect x="700" y="492" width="130" height="86" fill="#E8D6B6" stroke="#27190D" stroke-width="1.6"/>
+              <rect x="700" y="492" width="130" height="86" fill="url(#hatch)"/>
+              <text x="765" y="530" text-anchor="middle" font-family="PT Mono,monospace" font-size="10.5" font-weight="bold" fill="#27190D">ШТАБ КАВКАЗСКОГО</text>
+              <text x="765" y="546" text-anchor="middle" font-family="PT Mono,monospace" font-size="10.5" font-weight="bold" fill="#27190D">ВОЕННОГО ОКРУГА</text>
+            </g>
+            <g data-lay="build" opacity=".8">
+              <rect x="180" y="252" width="110" height="86" fill="#EADFC4" stroke="#B99F78"/><rect x="180" y="252" width="110" height="86" fill="url(#hatch)"/>
+              <rect x="180" y="492" width="110" height="86" fill="#EADFC4" stroke="#B99F78"/><rect x="180" y="492" width="110" height="86" fill="url(#hatch)"/>
+              <text x="235" y="300" text-anchor="middle" font-family="PT Mono,monospace" font-size="9.5" fill="#6E5A40">ПЛОТНАЯ</text>
+              <text x="235" y="314" text-anchor="middle" font-family="PT Mono,monospace" font-size="9.5" fill="#6E5A40">ЗАСТРОЙКА</text>
+            </g>
+          </g>
+          <g id="g-attack">
+            <g class="obj" data-lay="attack" data-id="column">
+              <path id="route" d="M500,124 L500,652" fill="none" stroke="#A31621" stroke-width="9" opacity=".75" marker-end="url(#arr)"/>
+              <text x="556" y="600" font-family="PT Mono,monospace" font-size="10.5" fill="#A31621" letter-spacing="1">МАРШРУТ КОЛОННЫ</text>
+            </g>
+            <g id="fighters" class="obj" data-lay="attack" data-id="fighters">
+              <circle cx="347" cy="300" r="7" fill="#A31621"/><circle cx="347" cy="390" r="7" fill="#A31621"/><circle cx="347" cy="470" r="7" fill="#A31621"/>
+              <circle cx="653" cy="300" r="7" fill="#A31621"/><circle cx="653" cy="380" r="7" fill="#A31621"/>
+              <circle cx="600" cy="505" r="8" fill="#A31621" stroke="#D9A441" stroke-width="2.5"/>
+              <text x="612" y="522" font-family="PT Mono,monospace" font-size="10" fill="#A31621" font-weight="bold">КАМО</text>
+            </g>
+            <g id="blastG" class="obj" data-lay="attack" data-id="blast" opacity="0">
+              <ellipse cx="500" cy="400" rx="46" ry="26" fill="url(#tear)"/>
+              <polygon points="500,368 508,388 530,382 514,398 532,412 508,408 500,430 492,408 468,412 486,398 470,382 492,388" fill="#D9A441" stroke="#A31621" stroke-width="2"/>
+              <text x="500" y="352" text-anchor="middle" font-family="PT Mono,monospace" font-size="10.5" fill="#A31621" font-weight="bold">ЭПИЦЕНТР: БОМБЫ ПОД КОНЕЙ И ФАЭТОН</text>
+            </g>
+            <g id="radiusG" class="obj" data-lay="attack" data-id="radius" opacity="0">
+              <circle cx="500" cy="400" r="170" fill="none" stroke="#A31621" stroke-width="2" stroke-dasharray="8 7"/>
+              <text x="500" y="222" text-anchor="middle" font-family="PT Mono,monospace" font-size="10" fill="#A31621">РАДИУС СОТЕН МЕТРОВ: ВЫБИТЫ СТЁКЛА, МОСТОВАЯ РАЗВОРОЧЕНА</text>
+            </g>
+            <g id="convoy">
+              <rect x="-14" y="-9" width="28" height="18" rx="3" fill="#27190D"/>
+              <circle cx="-8" cy="11" r="4" fill="none" stroke="#27190D" stroke-width="2"/>
+              <circle cx="8" cy="11" r="4" fill="none" stroke="#27190D" stroke-width="2"/>
+              <path d="M0,-9 L0,-20 M-5,-20 L5,-20" stroke="#27190D" stroke-width="2"/>
+              <text x="20" y="4" font-family="PT Mono,monospace" font-size="9.5" fill="#27190D">ФАЭТОН С КАЗНОЙ</text>
+            </g>
+          </g>
+          <g id="g-photo">
+            <g stroke="#A31621" stroke-width="1.4" stroke-dasharray="4 4" opacity=".65" fill="none">
+              <path d="M251,221 L268,208"/><path d="M742,214 L742,206"/><path d="M660,332 L742,352"/><path d="M252,600 L268,588"/><path d="M755,601 L742,588"/>
+            </g>
+            <g fill="#27190D">
+              <rect x="238" y="212" width="26" height="18" rx="3"/><circle cx="251" cy="221" r="6" fill="#F4EAD3"/>
+              <rect x="729" y="205" width="26" height="18" rx="3"/><circle cx="742" cy="214" r="6" fill="#F4EAD3"/>
+              <rect x="647" y="323" width="26" height="18" rx="3"/><circle cx="660" cy="332" r="6" fill="#F4EAD3"/>
+              <rect x="239" y="591" width="26" height="18" rx="3"/><circle cx="252" cy="600" r="6" fill="#F4EAD3"/>
+              <rect x="742" y="592" width="26" height="18" rx="3"/><circle cx="755" cy="601" r="6" fill="#F4EAD3"/>
+            </g>
+            <text x="272" y="226" font-family="PT Mono,monospace" font-size="9.5" fill="#27190D">ФОТОТОЧКА VI.1907 [Б-66] · ПЛАСТИНКА 1</text>
+            <text x="700" y="196" font-family="PT Mono,monospace" font-size="9.5" fill="#27190D" text-anchor="end">ПЛАСТИНКА 2</text>
+            <text x="640" y="318" font-family="PT Mono,monospace" font-size="9.5" fill="#27190D" text-anchor="end">ПЛАСТИНКА 3</text>
+            <text x="272" y="614" font-family="PT Mono,monospace" font-size="9.5" fill="#27190D">ПЛАСТИНКА 4</text>
+            <text x="776" y="606" font-family="PT Mono,monospace" font-size="9.5" fill="#27190D">ПЛАСТИНКА 5</text>
+          </g>
+          <g font-family="PT Mono,monospace" font-size="10" fill="#6E5A40">
+            <path d="M940,60 L940,34 M934,42 L940,32 L946,42" stroke="#6E5A40" stroke-width="2" fill="none"/>
+            <text x="940" y="76" text-anchor="middle">С</text>
+            <text x="40" y="756">СХЕМА-РЕКОНСТРУКЦИЯ · МАСШТАБ НЕ КАРТОГРАФИЧЕСКИЙ</text>
+          </g>
+        </svg>
+        <div id="pins"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#A31621"></i>маршрут колонны</span>
+      <span><i style="background:#5A6B7A"></i>пути конки</span>
+      <span><i style="background:repeating-linear-gradient(45deg,#c9b48d 0 3px,#e8dcc2 3px 6px)"></i>базальтовая мостовая</span>
+      <span><i style="background:repeating-linear-gradient(45deg,#A31621 0 3px,#e8dcc2 3px 6px)"></i>зона нападения</span>
+      <span><i style="background:#D9A441;border-radius:50%"></i>эпицентр атаки</span>
+      <span><i style="background:none;border:1.5px dashed #A31621;border-radius:50%"></i>радиус разрушений</span>
+      <span><i style="background:#27190D;border-radius:3px"></i>фототочка → пластинка</span>
+    </div>
+  </div>
+
+  <div class="col right">
+    <div class="panel" style="animation-delay:.16s">
+      <h3>Источник пластинок</h3>
+      <div class="chips" id="chips"></div>
+      <div class="btnrow"><button class="btn pr" id="btnFiles">Подключить 5 фото…</button></div>
+      <div class="btnrow"><button class="btn" id="btnClearPhotos">Отключить подключённые</button></div>
+      <p class="hint" style="margin-top:9px">Зелёная цифра — пластинка на месте, красная — файла нет. Можно <b>перетащить файлы прямо на план</b> или кликнуть пустую пластинку. Подключённые фото запоминаются браузером; имена файлов могут быть любыми — номер берётся из цифры в имени, иначе по порядку.</p>
+      <input type="file" id="fileMulti" accept="image/*" multiple hidden>
+      <input type="file" id="fileOne" accept="image/*" hidden>
+    </div>
+    <div class="panel card" style="animation-delay:.22s">
+      <h3>Карточка объекта</h3>
+      <h4 id="iT">Обзор реконструкции</h4>
+      <p id="iB">Нажмите объект плана, шаг хроники или нумерованную точку на пластинке: схема и фото подсветят один и тот же объект. Клик по самой пластинке увеличивает её вместе с расшифровками.</p>
+      <span class="src" id="iS">[А-82; Б-66]</span>
+      <div class="notes">
+        <b>«Семорбазар»:</b> в западных публикациях Солдатский базар ошибочно именовался «Семорбазаром» — из-за искажённого прочтения кириллической надписи на плане 1913 г.<br><br>
+        <b>Сегодня:</b> Эриванская площадь — площадь Свободы (Тбилиси); торговые ряды и управа не сохранились.<br><br>
+        <b>Как читать:</b> камера на плане — место съёмки; пластинка приколоты рядом с ним; точка на пластинке → объект схемы → карточка здесь.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Увеличенная фотопластинка">
+  <div class="lb-box">
+    <button id="lbClose" title="Закрыть (Esc)">✕</button>
+    <div class="lb-ph" id="lbPh"><img id="lbImg" alt="Увеличенная историческая фотография Эриванской площади"></div>
+    <p class="lb-cap" id="lbCap"></p>
+    <ol class="lb-notes" id="lbNotes"></ol>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<footer>
+  Источники листа: [А-82] — описание транспортной колонны и охраны; [Б-66] — фотодокументация июня 1907 г., состояние мостовой, позиции боевиков у торговых рядов и управы. Газетная хроника 13 июня 1907 г. даёт семь бомб и время около 11 утра; наблюдатели группы стояли на углах и крышах. Фотоматериал: открытые архивные собрания — pastvu.com (№ 173132), netgazeti.ge, частные коллекции дореволюционных открыток; подписи воспроизведены по оригиналам. Реконструкция составлена Г. Есиным.
+  <div class="endline">· конец листа ·</div>
+</footer>
+<!-- FOTO-END -->
+
+<script>
+"use strict";
+var INFO={
+square:["Эриванская площадь","Место нападения: базальтовая мостовая, пересечение путей конки, торговые ряды по западной кромке. Ныне — площадь Свободы, Тбилиси.","[Б-66]"],
+post:["Почтово-телеграфная контора","Точка формирования колонны: казённый фаэтон с деньгами и почтовый дилижанс под конвоем конных казаков и стражников выходили отсюда.","[А-82; Б-66]"],
+bank:["Тифлисское отделение Госбанка","Пункт назначения перевозки. Деньги до банка не дошли: атака состоялась на площади.","[А-82]"],
+bazaar:["Торговые ряды Солдатского базара","Западный периметр позиций группы Камо. В западных публикациях — «Семорбазар» (ошибка чтения плана 1913 г.).","[Б-66]"],
+uprava:["Здание городского самоуправления","Восточный узел позиций боевиков: отсюда колонна простреливалась фланговым огнём.","[Б-66]"],
+kavkaz:["Гостиница «Кавказ»","Ориентир плотной застройки северо-восточного угла; зафиксирована фотографиями июня 1907 г.","[Б-66]"],
+hq:["Штаб Кавказского военного округа","Юго-восточный угол площади; вместе с гостиницей задаёт масштаб и облик квартала на снимках 1907 г.","[Б-66]"],
+konka:["Пути тифлисской конки","Рельсы пересекали площадь по оси маршрута колонны с отводкой на западную улицу; на снимках видны на базальтовой мостовой.","[Б-66]"],
+column:["Транспортная колонна","Казённый фаэтон с деньгами, почтовый дилижанс, конвой конных казаков и вооружённых полицейских стражников.","[А-82; Б-66]"],
+fighters:["Группа Камо","Боевики рассредоточены по периметру: трое у торговых рядов, двое у управы, Камо — у южной кромки. Наблюдатели — на углах и крышах.","[Б-66]"],
+blast:["Эпицентр атаки","Бомбы бросались под ноги коням казачьего эскорта и под фаэтон с казной; мостовая разворочена до грунтового основания.","[Б-66]"],
+radius:["Радиус разрушений","Мощность детонации такова, что в радиусе сотен метров в зданиях выбило все стёкла.","[Б-66]"],
+photo:["Фототочки июня 1907","Серебряно-желатиновые снимки сделаны в дни теракта с северо-западного и юго-восточного углов площади. Пластинки приколоты к плану у своих камер.","[Б-66]"]};
+var PLATES=[
+{f:"p1.jpg",cap:"Пластинка 1 · «Тифлисъ. Эриванская площадь и гора Св. Давида»",c:"<b>«Тифлисъ. Эриванская площадь и гора Св. Давида»</b> — дореволюционная открытка: плата площади с путами конки и извозчиками, справа трамвайная линия, в глубине фронт застройки.",s:"Открытка, частное собрание · 1900-е",pos:{x:3,y:4.5,r:-2.2},h:[
+ {x:46,y:80,obj:"konka",t:"Пути и мостовая",n:"Базальтовая мостовая с рельсами конки — плата, по которой шла колонна; состояние покрытия зафиксировано снимками 1907 г.",s:"[Б-66]"},
+ {x:36,y:44,obj:"bazaar",t:"Фронт застройки площади",n:"Торговые ряды и магазины по периметру: у них рассредоточилась группа Камо.",s:"[Б-66]"},
+ {x:86,y:56,obj:"konka",t:"Трамвайная линия",n:"Вагоны справа: к концу 1900-х конку вытесняет электрический трамвай — рельсы те же оси площади.",s:"[Б-66]"},
+ {x:30,y:16,obj:"square",t:"Гора Св. Давида",n:"Мтацминда в дымке — постоянный ориентир открытых снимков площади: по нему определяется точка съёмки.",s:"Подпись открытки"}]},
+{f:"p2.jpg",cap:"Пластинка 2 · тонированная открытка площади",c:"<b>Тонированная открытка той же площади</b>: плата, фронт застройки и трамвай справа; цвет показывает фактуру мостовой и зелени дворов.",s:"Тонированная открытка · 1900-е–1910-е",pos:{x:73,y:4.5,r:1.8},h:[
+ {x:50,y:82,obj:"square",t:"Плата площади",n:"Открытое пространство между рядами и управой: здесь колонна фаэтона и дилижанса вошла в зону атаки.",s:"[А-82; Б-66]"},
+ {x:45,y:46,obj:"bazaar",t:"Фронт торговых рядов",n:"Линия магазинов и рядов Солдатского базара («Семорбазар» в западных работах).",s:"[Б-66]"},
+ {x:35,y:18,obj:"square",t:"Гора Св. Давида",n:"Тот же ориентир, что на ч/б открытке: снимок сделан с восточной кромки площади.",s:"Подпись открытки"},
+ {x:88,y:56,obj:"konka",t:"Трамвай и провода",n:"Остановка у восточного фронта: путь конки/трамвая пересекает площадь по оси маршрута колонны.",s:"[Б-66]"}]},
+{f:"p3.jpg",cap:"Пластинка 3 · городская управа (контур netgazeti.ge)",c:"<b>Здание городской управы</b> (красный контур — разметка редакции netgazeti.ge: постройка не сохранилась). Восточный узел позиций боевиков по описанию атаки.",s:"netgazeti.ge · архивная фотография",pos:{x:74,y:38,r:-1.4},h:[
+ {x:46,y:26,obj:"uprava",t:"Башня управы",n:"Доминанта восточной стороны площади: по башне снимки 1907 г. датируются и привязываются к месту.",s:"[Б-66]"},
+ {x:45,y:56,obj:"uprava",t:"Городское самоуправление",n:"У здания управы стояли двое из группы Камо — фланговый огонь по колонне шёл отсюда.",s:"[Б-66]"},
+ {x:40,y:86,obj:"square",t:"Плата перед управой",n:"Конные подводы и извозчики: повседневный транспорт площади, на фоне которого колонна не выделялась до атаки.",s:"[Б-66]"}]},
+{f:"p4.jpg",cap:"Пластинка 4 · Головинский проспект, гостиницы",c:"<b>«Эриванская площадь, Головинскій проспектъ, Гост. Кавказъ и Европа…»</b> — открытка с подписью: ось проспекта, гостиничные и банковские фасады, конный транспорт.",s:"Подписная открытка · 1900-е",pos:{x:3,y:68,r:2.4},h:[
+ {x:25,y:46,obj:"kavkaz",t:"Гостиницы «Кавказ» и «Европа»",n:"Ориентиры плотной застройки северо-восточного угла, названные в подписи открытки; фиксировались фотографиями июня 1907 г.",s:"[Б-66]"},
+ {x:50,y:62,obj:"column",t:"Ось Головинского проспекта",n:"Главный подход к площади: створ, в котором колонна появлялась перед выходом на плату.",s:"[А-82]"},
+ {x:80,y:46,obj:"bank",t:"Банковские и торговые конторы",n:"Фасады правой стороны по подписи открытки: деловая округа маршрута казённой перевозки.",s:"Подпись открытки"},
+ {x:30,y:76,obj:"square",t:"Извозчики на площади",n:"Конки и фаэтоны извозчиков: транспортная среда, маскировавшая казённый фаэтон до атаки.",s:"[Б-66]"}]},
+{f:"p5.jpg",cap:"Пластинка 5 · торговый фронт (pastvu 173132)",c:"<b>Уличная сцена у торгового фронта</b> (pastvu.com № 173132): вывески на грузинском и русском, подводы и ранний автомобиль — снимок, вероятно, сделан позже 1907 г., атрибуция уточняется.",s:"pastvu.com · 173132",pos:{x:73,y:68,r:-1.8},h:[
+ {x:30,y:28,obj:"bazaar",t:"Вывески торгового фронта",n:"Двуязычные вывески магазинов: характер коммерческого периметра площади у рядов Солдатского базара.",s:"[Б-66]"},
+ {x:31,y:56,obj:"bazaar",t:"Ранний автомобиль",n:"Присутствие автомобиля датирует кадр позже 1907 г.: снимок показывает среду площади, а не день нападения.",s:"Атрибуция уточняется"},
+ {x:52,y:63,obj:"square",t:"Подводы и грузчики",n:"Тягловый транспорт торгового фронта: те же подводы, что застали взрывы на плате.",s:"[Б-66]"}]}];
+var STEPS=[
+["~11:00","Колонна выходит из почтово-телеграфной конторы: фаэтон с казной, дилижанс, конвой казаков и стражников.",["post","column"],.06,0,0],
+["Подход","Наблюдатели на углах и крышах передают сигнал; колонна входит в створ площади.",["fighters","column","konka"],.3,0,0],
+["Площадь","Группа Камо у торговых рядов и управы готова; колонна на оси конки в центре площади.",["bazaar","uprava","column","square"],.5,0,0],
+["Взрыв","Семь бомб: под ноги коням эскорта и под фаэтон с казной. Эпицентр — середина площади.",["blast","column","fighters"],.62,1,0],
+["Разрушения","Мостовая разворочена до грунта, в радиусе сотен метров выбиты стёкла.",["blast","radius","square"],.62,1,1],
+["После","Деньги захвачены; в тот же день площадь фотографируют серебряно-желатиновыми пластинами.",["photo","bank","post"],1,1,1]];
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+var state={zoom:1,pin:1,lab:1,speed:1,sep:.22,theme:"paper",grain:true,layers:{build:true,trans:true,attack:true,photo:true},step:-1,lb:-1};
+var srcs=[null,null,null,null,null];
+var STORE="tiflis-photos-v1";
+var route=$("#route"),convoy=$("#convoy"),RL=route.getTotalLength();
+var convoyT=.4,convoyRAF=null,playTimer=null,labBase=[],toastTimer=null,oneSlot=-1;
+$$("#plan text").forEach(function(t){labBase.push([t,parseFloat(t.getAttribute("font-size"))||11]);});
+function toast(msg,warn){var t=$("#toast");t.textContent=msg;t.className=warn?"warn show":"show";if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=""},3200);}
+function loadStore(){try{var raw=localStorage.getItem(STORE);if(!raw)return null;var a=JSON.parse(raw);return Array.isArray(a)&&a.length===5?a:null;}catch(e){return null;}}
+function saveStore(){try{localStorage.setItem(STORE,JSON.stringify(srcs));return true;}catch(e){return false;}}
+function clearStore(){try{localStorage.removeItem(STORE);}catch(e){}}
+function candidates(i){var n=i+1;return ["p"+n+".jpg","p"+n+".jpeg","p"+n+".png","p"+n+".webp","p"+n+".JPG","p"+n+".JPEG","p"+n+".PNG",n+".jpg",n+".jpeg",n+".png","foto"+n+".jpg","photo"+n+".jpg","img/p"+n+".jpg","images/p"+n+".jpg","p"+n+".jpg.jpg"];}
+function probe(i){var list=candidates(i),k=0;
+ function next(){if(k>=list.length){setSrc(i,null,false);return;}
+  var url=list[k++],im=new Image();
+  im.onload=function(){setSrc(i,url,false);};
+  im.onerror=next;im.src=url;}
+ next();}
+function setSrc(i,url,persist){srcs[i]=url;
+ var pin=document.querySelector('.pin[data-i="'+i+'"]');
+ if(pin){var img=pin.querySelector("img"),miss=pin.querySelector(".ph-miss");
+  if(url){img.src=url;img.style.display="";if(miss)miss.style.display="none";}
+  else{img.removeAttribute("src");img.style.display="none";if(miss)miss.style.display="";}}
+ if(state.lb===i&&url)$("#lbImg").src=url;
+ chips();
+ if(persist){if(!saveStore())toast("Фото подключены на этот сеанс: браузер не дал сохранить их навсегда.","warn");}}
+function chips(){var box=$("#chips");box.innerHTML="";
+ for(var i=0;i<5;i++){(function(i){var c=document.createElement("button");
+  c.className="chip "+(srcs[i]?"ok":"bad");c.textContent=i+1;
+  c.title=srcs[i]?"Пластинка "+(i+1)+" на месте":"Пластинка "+(i+1)+": файла нет — нажмите, чтобы выбрать";
+  c.addEventListener("click",function(){if(srcs[i])openLb(i);else pickOne(i);});
+  box.appendChild(c);})(i);}}
+function pickOne(i){oneSlot=i;$("#fileOne").value="";$("#fileOne").click();}
+function slotFromName(name){var m=String(name).match(/([1-5])/);return m?parseInt(m[1],10)-1:-1;}
+function readFile(file,i){var r=new FileReader();
+ r.onload=function(){setSrc(i,String(r.result),true);toast("Пластинка "+(i+1)+" подключена: "+file.name);};
+ r.onerror=function(){toast("Не удалось прочитать "+file.name,"warn");};
+ r.readAsDataURL(file);}
+function ingest(files){var arr=Array.prototype.slice.call(files).filter(function(f){return /^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name);});
+ if(!arr.length){toast("Среди перетащенного нет изображений.","warn");return;}
+ var used={},placed=0;
+ arr.forEach(function(f){var s=slotFromName(f.name);if(s>=0&&!used[s]){used[s]=1;readFile(f,s);placed++;}});
+ arr.forEach(function(f){if(placed>=5)return;var s=slotFromName(f.name);if(s>=0&&used[s])return;
+  for(var i=0;i<5;i++){if(!used[i]&&!srcs[i]){used[i]=1;readFile(f,i);placed++;return;}}});
+ arr.forEach(function(f){var s=slotFromName(f.name);if(s>=0&&!used[s]){used[s]=1;readFile(f,s);}});
+}
+function placeConvoy(t){convoyT=t;var p=route.getPointAtLength(t*RL);convoy.setAttribute("transform","translate("+p.x+","+p.y+")");}
+function glideConvoy(target){if(convoyRAF)cancelAnimationFrame(convoyRAF);var from=convoyT,t0=performance.now(),dur=850;
+ function fr(now){var k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);placeConvoy(from+(target-from)*e);if(k<1)convoyRAF=requestAnimationFrame(fr);else convoyRAF=null;}
+ convoyRAF=requestAnimationFrame(fr);}
+function applyLayers(){
+ $$("#plan [data-lay]").forEach(function(g){if(g.tagName!=="INPUT")g.style.display=state.layers[g.getAttribute("data-lay")]?"":"none";});
+ $$("input[data-lay]").forEach(function(c){c.checked=state.layers[c.getAttribute("data-lay")];});
+ $("#pins").style.display=state.layers.photo?"":"none";}
+function applyZoom(){$("#planBox").style.width=(state.zoom*100)+"%";$("#zoomRead").textContent=Math.round(state.zoom*100)+" %";$("#oZoom").textContent=Math.round(state.zoom*100)+" %";}
+function applyPin(){$$(".pin").forEach(function(p){p.style.width=(24*state.pin)+"%";});$("#oPin").textContent="×"+state.pin.toFixed(2);}
+function applyLab(){labBase.forEach(function(p){p[0].setAttribute("font-size",(p[1]*state.lab).toFixed(2));});$("#oLab").textContent="×"+state.lab.toFixed(2);}
+function applySep(){document.documentElement.style.setProperty("--sep",state.sep);$("#oSep").textContent=Math.round(state.sep*100)+" %";}
+function applyTheme(){document.documentElement.setAttribute("data-theme",state.theme);$("#swTheme").setAttribute("aria-checked",state.theme==="ink");}
+function applyGrain(){document.documentElement.setAttribute("data-grain",state.grain?"1":"0");$("#swGrain").setAttribute("aria-checked",state.grain);}
+function clearHot(){$$("#plan .obj").forEach(function(o){o.classList.remove("hot")});$$(".hs").forEach(function(h){h.classList.remove("on")});$$(".lb-notes li").forEach(function(l){l.classList.remove("on")});}
+function hotPlan(id){var o=document.querySelector('#plan .obj[data-id="'+id+'"]');if(o)o.classList.add("hot");}
+function hotPins(id){$$(".hs").forEach(function(h){if(h.getAttribute("data-obj")===id)h.classList.add("on")});}
+function card(t,n,s){$("#iT").textContent=t;$("#iB").textContent=n;$("#iS").textContent=s||"";}
+function cardOverview(){card("Обзор реконструкции","Нажмите объект плана, шаг хроники или нумерованную точку на пластинке: схема и фото подсветят один и тот же объект. Клик по самой пластинке увеличивает её вместе с расшифровками.","[А-82; Б-66]");}
+function pickHot(plate,k){var h=PLATES[plate].h[k];clearHot();hotPlan(h.obj);hotPins(h.obj);
+ $$('.hs[data-plate="'+plate+'"]').forEach(function(e,j){if(j===k)e.classList.add("on")});
+ if(state.lb===plate){$$(".lb-notes li").forEach(function(e,j){if(j===k)e.classList.add("on")});}
+ card(h.t,h.n,h.s);}
+function buildPins(){
+ var box=$("#pins");box.innerHTML="";
+ PLATES.forEach(function(p,i){
+  var pin=document.createElement("div");pin.className="pin";pin.style.left=p.pos.x+"%";pin.style.top=p.pos.y+"%";
+  pin.style.setProperty("--rot",p.pos.r+"deg");pin.style.animationDelay=(0.15+i*0.12)+"s";
+  pin.setAttribute("data-i",i);
+  var im=document.createElement("div");im.className="pimg";
+  var img=document.createElement("img");img.alt=p.cap;
+  if(srcs[i]){img.src=srcs[i];}else{img.style.display="none";}
+  im.appendChild(img);
+  var miss=document.createElement("div");miss.className="ph-miss";miss.style.display=srcs[i]?"none":"";
+  miss.innerHTML='<svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="4" width="24" height="15" rx="2"/><circle cx="13" cy="11.5" r="4.5"/><path d="M8 4l2-3h6l2 3"/></svg><div class="t">Пластинка '+(i+1)+'<br>файл не найден рядом</div><div class="b">выбрать файл</div>';
+  im.appendChild(miss);
+  p.h.forEach(function(h,k){var b=document.createElement("button");b.className="hs";b.style.left=h.x+"%";b.style.top=h.y+"%";
+   b.setAttribute("data-obj",h.obj);b.setAttribute("data-plate",i);b.setAttribute("aria-label",h.t);
+   b.innerHTML=(k+1)+"<span>"+h.t+"</span>";
+   b.addEventListener("click",function(ev){ev.stopPropagation();pickHot(i,k);});
+   im.appendChild(b);});
+  pin.appendChild(im);
+  var cap=document.createElement("div");cap.className="pcap";cap.innerHTML="<b>"+(i+1)+"</b> · "+p.cap.replace(/^Пластинка \d+ · /,"");
+  pin.appendChild(cap);
+  pin.addEventListener("click",function(){if(srcs[i])openLb(i);else pickOne(i);});
+  box.appendChild(pin);});
+ applyPin();}
+function openLb(i){if(!srcs[i]){pickOne(i);return;}
+ state.lb=i;var p=PLATES[i];
+ $("#lbImg").src=srcs[i];
+ $("#lbCap").innerHTML=p.c+'<span class="srcs">'+p.s+'</span>';
+ var ph=$("#lbPh");ph.querySelectorAll(".hs").forEach(function(h){h.remove()});
+ p.h.forEach(function(h,k){var b=document.createElement("button");b.className="hs";b.style.left=h.x+"%";b.style.top=h.y+"%";
+  b.setAttribute("data-obj",h.obj);b.setAttribute("data-plate",i);b.setAttribute("aria-label",h.t);
+  b.innerHTML=(k+1)+"<span>"+h.t+"</span>";
+  b.addEventListener("click",function(ev){ev.stopPropagation();pickHot(i,k);});
+  ph.appendChild(b);});
+ $("#lbNotes").innerHTML=p.h.map(function(h,k){return '<li data-k="'+k+'"><b>'+(k+1)+'. '+h.t+'.</b> '+h.n+' <span class="src">'+h.s+'</span></li>';}).join("");
+ $$("#lbNotes li").forEach(function(l){l.addEventListener("click",function(){pickHot(i,+l.getAttribute("data-k"))});});
+ $("#lb").classList.add("open");}
+function closeLb(){state.lb=-1;$("#lb").classList.remove("open");}
+function applyStep(i){state.step=i;
+ $$(".step").forEach(function(b,k){b.classList.toggle("on",k===i)});
+ var s=i<0?null:STEPS[i];
+ $$("#plan .obj").forEach(function(o){o.classList.remove("dim")});
+ $("#blastG").setAttribute("opacity",s&&s[4]?"1":"0");
+ $("#radiusG").setAttribute("opacity",s&&s[5]?"1":"0");
+ convoy.style.display=(s&&i<5)?"":"none";
+ clearHot();
+ if(s){glideConvoy(s[3]);
+  $$("#plan .obj").forEach(function(o){if(s[2].indexOf(o.getAttribute("data-id"))<0)o.classList.add("dim")});
+  hotPlan(s[2][0]);hotPins(s[2][0]);
+  var d=INFO[s[2][0]];if(d)card(d[0],d[1],d[2]);}
+ else{glideConvoy(.4);cardOverview();}}
+function stopPlay(){if(playTimer){clearInterval(playTimer);playTimer=null;}$("#btnPlay").textContent="▶ Проиграть";}
+function startPlay(){stopPlay();var i=0;applyStep(i);$("#btnPlay").textContent="⏸ Пауза";
+ playTimer=setInterval(function(){i++;if(i>=STEPS.length){stopPlay();return;}applyStep(i);},2600/state.speed);}
+function scatter(){$$(".pin").forEach(function(p,i){var r=(Math.random()*8-4).toFixed(1);
+ p.style.setProperty("--rot",r+"deg");
+ p.style.left=(PLATES[i].pos.x+(Math.random()*2-1)).toFixed(2)+"%";
+ p.style.top=(PLATES[i].pos.y+(Math.random()*2-1)).toFixed(2)+"%";});}
+function resetAll(){stopPlay();closeLb();
+ state.zoom=1;state.pin=1;state.lab=1;state.speed=1;state.sep=.22;state.theme="paper";state.grain=true;
+ state.layers={build:true,trans:true,attack:true,photo:true};
+ $("#rZoom").value=1;$("#rPin").value=1;$("#rLab").value=1;$("#rSpeed").value=1;$("#rSep").value=.22;$("#oSpeed").textContent="×1.0";
+ applyZoom();applyLab();applySep();applyTheme();applyGrain();applyLayers();buildPins();applyStep(-1);}
+function planClone(){var cl=$("#plan").cloneNode(true);
+ cl.setAttribute("xmlns","http://www.w3.org/2000/svg");cl.setAttribute("width",2000);cl.setAttribute("height",1560);cl.removeAttribute("style");
+ var gp=cl.querySelector("#g-photo");if(gp)gp.remove();
+ return cl;}
+function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);}
+$("#steps").innerHTML=STEPS.map(function(s,i){return '<button class="step" data-i="'+i+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></button>';}).join("");
+$$(".step").forEach(function(b){b.addEventListener("click",function(){stopPlay();applyStep(+b.getAttribute("data-i"));});});
+$$("input[data-lay]").forEach(function(c){c.addEventListener("change",function(){state.layers[c.getAttribute("data-lay")]=c.checked;applyLayers();});});
+$("#rZoom").addEventListener("input",function(e){state.zoom=parseFloat(e.target.value);applyZoom();});
+$("#rPin").addEventListener("input",function(e){state.pin=parseFloat(e.target.value);applyPin();});
+$("#rLab").addEventListener("input",function(e){state.lab=parseFloat(e.target.value);applyLab();});
+$("#rSep").addEventListener("input",function(e){state.sep=parseFloat(e.target.value);applySep();});
+$("#rSpeed").addEventListener("input",function(e){state.speed=parseFloat(e.target.value);$("#oSpeed").textContent="×"+state.speed.toFixed(1);if(playTimer)startPlay();});
+$("#swTheme").addEventListener("click",function(){state.theme=state.theme==="paper"?"ink":"paper";applyTheme();});
+$("#swGrain").addEventListener("click",function(){state.grain=!state.grain;applyGrain();});
+$("#btnPlay").addEventListener("click",function(){if(playTimer)stopPlay();else startPlay();});
+$("#btnReset").addEventListener("click",resetAll);
+$("#btnScatter").addEventListener("click",scatter);
+$$("#plan .obj").forEach(function(o){o.addEventListener("click",function(){var id=o.getAttribute("data-id");clearHot();hotPlan(id);hotPins(id);var d=INFO[id];if(d)card(d[0],d[1],d[2]);});});
+$("#lbClose").addEventListener("click",closeLb);
+$("#lb").addEventListener("click",function(e){if(e.target===$("#lb"))closeLb();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb();});
+$("#btnFiles").addEventListener("click",function(){$("#fileMulti").value="";$("#fileMulti").click();});
+$("#fileMulti").addEventListener("change",function(e){ingest(e.target.files);});
+$("#fileOne").addEventListener("change",function(e){if(e.target.files&&e.target.files[0]&&oneSlot>=0)readFile(e.target.files[0],oneSlot);oneSlot=-1;});
+$("#btnClearPhotos").addEventListener("click",function(){clearStore();srcs=[null,null,null,null,null];buildPins();for(var i=0;i<5;i++)probe(i);toast("Подключённые фото отключены; лист снова ищет файлы рядом.");});
+var stage=$("#stage");
+["dragenter","dragover"].forEach(function(ev){stage.addEventListener(ev,function(e){e.preventDefault();stage.classList.add("dragover");});});
+["dragleave","drop"].forEach(function(ev){stage.addEventListener(ev,function(e){e.preventDefault();stage.classList.remove("dragover");});});
+stage.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length)ingest(e.dataTransfer.files);});
+$("#btnPng").addEventListener("click",function(){var str=new XMLSerializer().serializeToString(planClone()),img=new Image();
+ img.onload=function(){var cv=document.createElement("canvas");cv.width=2000;cv.height=1560;var cx=cv.getContext("2d");
+  cx.fillStyle="#F4EAD3";cx.fillRect(0,0,2000,1560);cx.drawImage(img,0,0,2000,1560);
+  cv.toBlob(function(b){if(b)download(b,"erivanskaya-1907-plan.png");});};
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(str);});
+$("#btnSvg").addEventListener("click",function(){download(new Blob([new XMLSerializer().serializeToString(planClone())],{type:"image/svg+xml;charset=utf-8"}),"erivanskaya-1907-plan.svg");});
+var stored=loadStore();
+if(stored){srcs=stored.slice();}
+applyLayers();applyZoom();applyLab();applySep();applyTheme();applyGrain();buildPins();placeConvoy(.4);cardOverview();chips();
+if(!stored){for(var i=0;i<5;i++)probe(i);}
+</script>
+</body>
+</html>
