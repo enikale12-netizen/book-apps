@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ЭРИВАНСКАЯ ПЛОЩАДЬ · 13 (26) ИЮНЯ 1907 · ЕДИНЫЙ САМОДОСТАТОЧНЫЙ ЛИСТ
-  Сохраните как index.html. Фотографии подключаются двумя способами:
-  1) автоматически, если рядом лежат p1.jpg…p5.jpg (или p1.jpeg/png/webp, 1.jpg, foto1.jpg, img/p1.jpg);
-  2) кнопкой «Подключить 5 фото…» / перетаскиванием файлов на план / кликом по пустой пластинке.
-  Подключённые фото запоминаются в браузере и переживают перезагрузку.
-  Контроль целостности: внизу строка «· конец листа ·», в коде метка FOTO-END.
+  ЭРИВАНСКАЯ ПЛОЩАДЬ · 13 (26) ИЮНЯ 1907 · ЕДИНЫЙ ЛИСТ
+  Рядом с этим файлом должны лежать: p1.jpg…p5.jpg и book1.jpg…book10.jpg
+  Контроль целостности: внизу страницы строка «· конец листа ·».
 -->
 <html lang="ru" data-theme="paper" data-grain="1">
 <head>
@@ -16,47 +13,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --bg:#EFE2C8;--surface:#F8EFDC;--surface2:#F0E2C6;
-  --ink:#27190D;--muted:#6E5A40;--line:#D3BE9C;--line2:#B99F78;
-  --gold:#A9761C;--goldB:#D9A441;--crimson:#A31621;--crimsonB:#C22736;
-  --teal:#1F6E60;--amber:#B98A26;--blue:#2F5D9E;--slate:#7A7264;--navy:#33415C;--red:#B3202E;--steel:#5A6B7A;
-  --ok:#1F6E60;--warn:#B98A26;--danger:#B3202E;--info:#2F5D9E;
-  --track:#DCC9A6;--thumb:#A31621;--thumbH:#C22736;
-  --scrim:rgba(30,20,10,.72);--shadow:0 14px 40px rgba(60,40,15,.18);
-  --sep:.22;--grain:.38;
-}
-:root[data-theme="ink"]{
-  --bg:#141010;--surface:#221A18;--surface2:#2A201C;
-  --ink:#F0E3C8;--muted:#B5A184;--line:#3D2E26;--line2:#574234;
-  --gold:#E4B45A;--goldB:#F2C96B;--crimson:#E85D6F;--crimsonB:#F27382;
-  --teal:#43B39F;--amber:#E3A93F;--blue:#6FA3E8;--slate:#9A8F7C;--navy:#8FA3C8;--red:#F07080;--steel:#8FA3B8;
-  --ok:#43B39F;--warn:#E3A93F;--danger:#F07080;--info:#6FA3E8;
-  --track:#33261F;--thumb:#E85D6F;--thumbH:#F2C96B;
-  --scrim:rgba(0,0,0,.8);--shadow:0 18px 50px rgba(0,0,0,.55);--grain:.24;
-}
+:root{--ease:cubic-bezier(.2,.8,.2,1);--bg:#EFE2C8;--surface:#F8EFDC;--surface2:#F0E2C6;--ink:#27190D;--muted:#6E5A40;--line:#D3BE9C;--line2:#B99F78;--gold:#A9761C;--goldB:#D9A441;--crimson:#A31621;--crimsonB:#C22736;--teal:#1F6E60;--ok:#1F6E60;--warn:#B98A26;--danger:#B3202E;--track:#DCC9A6;--thumb:#A31621;--scrim:rgba(30,20,10,.72);--shadow:0 14px 40px rgba(60,40,15,.18);--sep:.22;--grain:.38}
+:root[data-theme="ink"]{--bg:#141010;--surface:#221A18;--surface2:#2A201C;--ink:#F0E3C8;--muted:#B5A184;--line:#3D2E26;--line2:#574234;--gold:#E4B45A;--goldB:#F2C96B;--crimson:#E85D6F;--crimsonB:#F27382;--ok:#43B39F;--warn:#E3A93F;--danger:#F07080;--track:#33261F;--thumb:#E85D6F;--scrim:rgba(0,0,0,.8);--shadow:0 18px 50px rgba(0,0,0,.55);--grain:.24}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'PT Serif',Georgia,serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(900px 520px at 88% -6%,rgba(163,22,33,.07),transparent 60%),
-             radial-gradient(760px 520px at -8% 102%,rgba(31,110,96,.08),transparent 60%),
-             repeating-linear-gradient(0deg,transparent 0 27px,rgba(110,90,64,.09) 27px 28px)}
-:root[data-theme="ink"] body::before{
-  background:radial-gradient(760px 480px at 12% 6%,rgba(232,93,111,.13),transparent 62%),
-             radial-gradient(820px 560px at 88% 88%,rgba(67,179,159,.10),transparent 62%),
-             radial-gradient(560px 400px at 70% 18%,rgba(228,180,90,.06),transparent 60%)}
-body::after{content:"";position:fixed;inset:-40%;z-index:60;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 88% -6%,rgba(163,22,33,.07),transparent 60%),radial-gradient(760px 520px at -8% 102%,rgba(31,110,96,.08),transparent 60%),repeating-linear-gradient(0deg,transparent 0 27px,rgba(110,90,64,.09) 27px 28px)}
+:root[data-theme="ink"] body::before{background:radial-gradient(760px 480px at 12% 6%,rgba(232,93,111,.13),transparent 62%),radial-gradient(820px 560px at 88% 88%,rgba(67,179,159,.10),transparent 62%),radial-gradient(560px 400px at 70% 18%,rgba(228,180,90,.06),transparent 60%)}
+body::after{content:"";position:fixed;inset:-40%;z-index:60;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-theme="ink"] body::after{mix-blend-mode:overlay}
 :root[data-grain="0"] body::after{display:none}
-::selection{background:var(--crimson);color:var(--surface)}
 *{scrollbar-width:thin;scrollbar-color:var(--thumb) var(--track)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:var(--track);border-radius:8px}
 ::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:8px;border:2px solid var(--track)}
-::-webkit-scrollbar-thumb:hover{background:var(--thumbH)}
-::-webkit-scrollbar-corner{background:transparent}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--goldB);outline-offset:2px;border-radius:4px}
@@ -83,8 +52,7 @@ h1 em{color:var(--crimson)}
 .crow output{font-family:'PT Mono',monospace;font-size:11px;color:var(--gold)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:19px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--crimson),var(--goldB))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--surface);border:3px solid var(--crimson);margin-top:-5.5px;transition:transform .15s,border-color .15s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2);border-color:var(--goldB)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--surface);border:3px solid var(--crimson);margin-top:-5.5px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--crimson),var(--goldB))}
 input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--surface);border:3px solid var(--crimson)}
 .swrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px}
@@ -97,10 +65,8 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 .btnrow{display:flex;gap:7px;margin-top:4px}
 .btn{flex:1;font-family:'PT Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line2);border-radius:8px;background:var(--surface2);padding:8px 6px;transition:.2s}
 .btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
-.btn:active{transform:translateY(1px)}
 .btn.pr{background:var(--crimson);border-color:var(--crimson);color:var(--surface)}
-.btn.pr:hover{background:var(--crimsonB);color:var(--surface);box-shadow:0 6px 16px rgba(163,22,33,.35)}
-:root[data-theme="ink"] .btn.pr{color:#1a1112}
+.btn.pr:hover{background:var(--crimsonB);box-shadow:0 6px 16px rgba(163,22,33,.35)}
 .steps{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto;padding-right:4px}
 .step{display:flex;gap:8px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:7px 9px;font-size:12px;line-height:1.42;transition:.2s}
 .step:hover{border-color:var(--gold)}
@@ -178,7 +144,18 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;bac
 #toast{position:fixed;left:18px;bottom:18px;z-index:90;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--ok);border-radius:9px;padding:10px 14px;font-family:'PT Mono',monospace;font-size:11.5px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;max-width:340px}
 #toast.show{opacity:1;transform:none}
 #toast.warn{border-left-color:var(--warn)}
+.gallery{max-width:980px;margin:20px auto 30px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(60,40,15,.12)}
+.gallery h2{font-family:'PT Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--crimson);margin:0 0 14px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.gallery-item{background:var(--surface2);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.2s}
+.gallery-item:hover{box-shadow:0 8px 24px rgba(60,40,15,.18);transform:translateY(-2px)}
+.gallery-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#141010;filter:sepia(var(--sep)) contrast(1.04)}
+.gallery-item figcaption{padding:9px 11px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.gallery-item figcaption b{color:var(--ink);display:block;margin-bottom:3px}
+.gallery-item figcaption .src{font-family:'PT Mono',monospace;font-size:10px;color:var(--gold)}
+.gallery-item.hidden{display:none}
 footer{position:relative;z-index:1;padding:15px 28px 32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:var(--surface);line-height:1.65;margin-top:14px}
+footer b{color:var(--ink)}
 .endline{text-align:center;font-family:'PT Mono',monospace;font-size:10.5px;letter-spacing:2px;color:var(--muted);padding:12px 0 4px}
 @media(max-width:1280px){.grid{grid-template-columns:250px minmax(0,1fr)}.col.right{grid-column:1/-1;position:static;max-height:none;flex-direction:row;flex-wrap:wrap}.col.right .panel{flex:1 1 320px}}
 @media(max-width:880px){.grid{grid-template-columns:1fr}.col{position:static;max-height:none}.stage-wrap{max-height:none}.col.right{flex-direction:column}}
@@ -190,7 +167,7 @@ footer{position:relative;z-index:1;padding:15px 28px 32px;font-size:12px;color:v
 <header>
   <div class="kicker">Тифлис · 13 (26) июня 1907 · реконструкция + фотопластинки</div>
   <h1>Эриванская площадь <em>в объективе современников</em></h1>
-  <p class="sub">Пять серебряно-желатиновых пластинок и открыток <b>приколоты прямо к плану</b> — в тех углах площади, откуда смотрел фотограф. Слой «Фотопластинки на плане» включает и убирает их; нумерованные точки подсвечивают тот же объект на схеме и открывают карточку; клик по пластинке увеличивает её. Если файлы не лежат рядом с листом — подключите их кнопкой справа или перетащите на план: лист запомнит их. Схема — по описаниям [А-82; Б-66] и плану 1913 г.; масштаб не картографический. Ныне — площадь Свободы, Тбилиси.</p>
+  <p class="sub">Пять серебряно-желатиновых пластинок и открыток <b>приколоты прямо к плану</b> — в тех углах площади, откуда смотрел фотограф. Слой «Фотопластинки на плане» включает и убирает их; нумерованные точки подсвечивают тот же объект на схеме и открывают карточку; клик по пластинке увеличивает её. Ниже плана — <b>фотодокументы</b>: десять снимков из архивного собрания. Схема — по описаниям [А-82; Б-66] и плану 1913 г.; масштаб не картографический. Ныне — площадь Свободы, Тбилиси.</p>
 </header>
 
 <div class="grid">
@@ -222,10 +199,10 @@ footer{position:relative;z-index:1;padding:15px 28px 32px;font-size:12px;color:v
           <button class="btn" id="btnReset">Сброс</button>
         </div>
         <div class="btnrow">
-          <button class="btn" id="btnScatter" title="Случайный наклон и сдвиг пластинок">Разбросать</button>
-          <button class="btn" id="btnPng" title="Схема без пластинок">PNG плана</button>
+          <button class="btn" id="btnScatter">Разбросать</button>
+          <button class="btn" id="btnPng">PNG плана</button>
         </div>
-        <div class="btnrow"><button class="btn" id="btnSvg" title="Схема без пластинок">SVG плана</button></div>
+        <div class="btnrow"><button class="btn" id="btnSvg">SVG плана</button></div>
       </div>
     </div>
     <div class="panel" style="animation-delay:.12s">
@@ -406,6 +383,9 @@ footer{position:relative;z-index:1;padding:15px 28px 32px;font-size:12px;color:v
       <span class="src" id="iS">[А-82; Б-66]</span>
       <div class="notes">
         <b>«Семорбазар»:</b> в западных публикациях Солдатский базар ошибочно именовался «Семорбазаром» — из-за искажённого прочтения кириллической надписи на плане 1913 г.<br><br>
+        <b>Подготовка:</b> решение о налёте принято в апреле 1907 г. в Берлине (Ленин, Красин, Богданов, Сталин, Литвинов); само нападение произошло через несколько недель после того, как V съезд РСДРП осудил «экспроприации».<br><br>
+        <b>Спорная версия:</b> по Р. Бракману, Сталин предупредил охранное отделение (офицер Мухтаров) — утверждение оспаривается и в архивах не подтверждено.<br><br>
+        <b>Мостовая:</b> восемь серебряно-желатиновых снимков мощения улиц (фотограф городской управы, ок. 1907) — в Музее истории Тбилиси им. И. Гризашвили; тот же базальт, что на схеме. Сами снимки — в разделе «Фотодокументы» под планом.<br><br>
         <b>Сегодня:</b> Эриванская площадь — площадь Свободы (Тбилиси); торговые ряды и управа не сохранились.<br><br>
         <b>Как читать:</b> камера на плане — место съёмки; пластинка приколоты рядом с ним; точка на пластинке → объект схемы → карточка здесь.
       </div>
@@ -413,6 +393,32 @@ footer{position:relative;z-index:1;padding:15px 28px 32px;font-size:12px;color:v
   </div>
 
 </div>
+
+<section class="gallery">
+<h2>Фотодокументы · из архивного собрания</h2>
+<div class="gallery-grid">
+<figure class="gallery-item"><img src="book1.jpg" alt="Трамвай на Эриванской площади" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Трамвай на Эриванской площади</b>Вагон с вывеской «ГРАММОФОНЪ» на фоне торгового фронта; провода, мостовая, извозчики.<span class="src">S. Plantureux, 2018</span></figcaption></figure>
+<figure class="gallery-item"><img src="book2.jpg" alt="План Тифлиса, 1913" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>План Тифлиса, 1913 г.</b>Район Эриванской площади выделен красным; видны Головинский проспект и кварталы вокруг.<span class="src">S. Plantureux, 2018</span></figcaption></figure>
+<figure class="gallery-item"><img src="book3.jpg" alt="Базальтовая мостовая волнами" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Базальтовая мостовая «волнами»</b>Узорное мощение площади; вдали часовой. Тот же базальт, что на схеме.<span class="src">Фотограф гор. управы, ок. 1907</span></figcaption></figure>
+<figure class="gallery-item"><img src="book4.jpg" alt="Пути конки на булыжной мостовой" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Пути конки на булыжной мостовой</b>Рельсы в створе улицы; прохожие и полицейские у тротуара.<span class="src">Фотограф гор. управы, ок. 1907</span></figcaption></figure>
+<figure class="gallery-item"><img src="book5.jpg" alt="Неровное мощение" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Неровное мощение</b>Старый булыжник с провалами и зарослями — из серии снимков о состоянии улиц.<span class="src">Фотограф гор. управы, ок. 1907</span></figcaption></figure>
+<figure class="gallery-item"><img src="book6.jpg" alt="Контраст мощения" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Контраст мощения</b>Слева старое булыжное с путём конки, справа новый светлый кирпичный настил «в ёлку».<span class="src">Фотограф гор. управы, ок. 1907</span></figcaption></figure>
+<figure class="gallery-item"><img src="book7.jpg" alt="Булыжная мостовая с решёткой" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Булыжная мостовая с ливневой решёткой</b>Тротуары, торговый фронт, полицейские у перил.<span class="src">Фотограф гор. управы, ок. 1907</span></figcaption></figure>
+<figure class="gallery-item"><img src="book8.jpg" alt="Плитный настил у края площади" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Плитный настил у края площади</b>Толпа у афишных тумб; повседневная жизнь торгового центра.<span class="src">Фотограф гор. управы, ок. 1907</span></figcaption></figure>
+<figure class="gallery-item"><img src="book9.jpg" alt="Новый тротуар против разбитой мостовой" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Новый тротуар против разбитой мостовой</b>Бордюрный камень и щебёночная поверхность с ямами — разница работ.<span class="src">Фотограф гор. управы, ок. 1907</span></figcaption></figure>
+<figure class="gallery-item"><img src="book10.jpg" alt="Крупный план волнистого базальта" onerror="this.parentElement.classList.add('hidden')">
+<figcaption><b>Крупный план волнистого базальта</b>Узор мощения; сверху колёса повозки — масштаб камня.<span class="src">Фотограф гор. управы, ок. 1907</span></figcaption></figure>
+</div>
+</section>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Увеличенная фотопластинка">
   <div class="lb-box">
@@ -425,7 +431,9 @@ footer{position:relative;z-index:1;padding:15px 28px 32px;font-size:12px;color:v
 <div id="toast" role="status"></div>
 
 <footer>
-  Источники листа: [А-82] — описание транспортной колонны и охраны; [Б-66] — фотодокументация июня 1907 г., состояние мостовой, позиции боевиков у торговых рядов и управы. Газетная хроника 13 июня 1907 г. даёт семь бомб и время около 11 утра; наблюдатели группы стояли на углах и крышах. Фотоматериал: открытые архивные собрания — pastvu.com (№ 173132), netgazeti.ge, частные коллекции дореволюционных открыток; подписи воспроизведены по оригиналам. Реконструкция составлена Г. Есиным.
+  <b>Источники:</b> [А-82] — описание транспортной колонны и охраны; [Б-66] — фотодокументация июня 1907 г., состояние мостовой, позиции боевиков у торговых рядов и управы. Газетная хроника 13 июня 1907 г. даёт семь бомб и время около 11 утра; наблюдатели группы стояли на углах и крышах.<br><br>
+  <b>Примечание:</b> Добыча — 341 000 руб.; серийные номера крупных купюр были известны полиции, попытка разменять их в Европе в январе 1908 г. провалилась. Бомбы изготовил Леонид Красин; в город их ввезли, спрятав в диване. По официальным документам: 40 убитых, около 50 раненых. Серия из восьми серебряно-желатиновых снимков мощения улиц (фотограф городской управы, ок. 1907) хранится в Музее истории Тбилиси им. И. Гризашвили.<br><br>
+  Архивная реконструкция по материалам S. Plantureux, POLITICAL PARTY FUNDING: 1907 TIFLIS BANK ROBBERY, 2018, составлена Г. Есиным.
   <div class="endline">· конец листа ·</div>
 </footer>
 <!-- FOTO-END -->
@@ -433,22 +441,22 @@ footer{position:relative;z-index:1;padding:15px 28px 32px;font-size:12px;color:v
 <script>
 "use strict";
 var INFO={
-square:["Эриванская площадь","Место нападения: базальтовая мостовая, пересечение путей конки, торговые ряды по западной кромке. Ныне — площадь Свободы, Тбилиси.","[Б-66]"],
-post:["Почтово-телеграфная контора","Точка формирования колонны: казённый фаэтон с деньгами и почтовый дилижанс под конвоем конных казаков и стражников выходили отсюда.","[А-82; Б-66]"],
-bank:["Тифлисское отделение Госбанка","Пункт назначения перевозки. Деньги до банка не дошли: атака состоялась на площади.","[А-82]"],
+square:["Эриванская площадь","Место нападения: базальтовая мостовая, пересечение путей конки, торговые ряды по западной кромке. Тот же базальт зафиксирован в серии из восьми серебряно-желатиновых снимков мощения улиц (фотограф городской управы, ок. 1907) — они в разделе «Фотодокументы» под планом. Ныне — площадь Свободы, Тбилиси.","[Б-66]"],
+post:["Почтово-телеграфная контора","Точка формирования колонны: казённый фаэтон с деньгами и почтовый дилижанс под конвоем конных казаков и стражников выходили отсюда. Время выхода и маршрут были известны благодаря Вознесенскому из почтово-банковского отделения — он имел доступ к секретному расписанию инкассаций; содействие оказывал клерк Госбанка Гиго Касрадзе.","[А-82; Б-66]"],
+bank:["Тифлисское отделение Госбанка","Пункт назначения перевозки. Деньги до банка не дошли: атака состоялась на площади. Крупные купюры добычи имели прописанные в полиции серийные номера — их нельзя было внести в кассу, и весь план размена по Европе строился именно вокруг этого.","[А-82]"],
 bazaar:["Торговые ряды Солдатского базара","Западный периметр позиций группы Камо. В западных публикациях — «Семорбазар» (ошибка чтения плана 1913 г.).","[Б-66]"],
 uprava:["Здание городского самоуправления","Восточный узел позиций боевиков: отсюда колонна простреливалась фланговым огнём.","[Б-66]"],
 kavkaz:["Гостиница «Кавказ»","Ориентир плотной застройки северо-восточного угла; зафиксирована фотографиями июня 1907 г.","[Б-66]"],
 hq:["Штаб Кавказского военного округа","Юго-восточный угол площади; вместе с гостиницей задаёт масштаб и облик квартала на снимках 1907 г.","[Б-66]"],
 konka:["Пути тифлисской конки","Рельсы пересекали площадь по оси маршрута колонны с отводкой на западную улицу; на снимках видны на базальтовой мостовой.","[Б-66]"],
-column:["Транспортная колонна","Казённый фаэтон с деньгами, почтовый дилижанс, конвой конных казаков и вооружённых полицейских стражников.","[А-82; Б-66]"],
-fighters:["Группа Камо","Боевики рассредоточены по периметру: трое у торговых рядов, двое у управы, Камо — у южной кромки. Наблюдатели — на углах и крышах.","[Б-66]"],
-blast:["Эпицентр атаки","Бомбы бросались под ноги коням казачьего эскорта и под фаэтон с казной; мостовая разворочена до грунтового основания.","[Б-66]"],
+column:["Транспортная колонна","Казённый фаэтон с деньгами, почтовый дилижанс, конвой конных казаков и вооружённых полицейских стражников. По архивной сводке добыча — 341 000 руб.; серийные номера крупных купюр были известны полиции, попытка разменять их в Европе (январь 1908) провалилась.","[А-82; Б-66]"],
+fighters:["Группа Камо","Боевики рассредоточены по периметру: трое у торговых рядов, двое у управы, Камо — у южной кромки. Наблюдатели — на углах и крышах. Сам Камо к 26 июня не оправился: за несколько недель до нападения он подорвался на одной из бомб, повредив глаз, и действовал, ещё не восстановившись.","[Б-66]"],
+blast:["Эпицентр атаки","Бомбы бросались под ноги коням казачьего эскорта и под фаэтон с казной; мостовая разворочена до грунтового основания. Бомбы изготовил Красин, в город их ввезли, спрятав в диване. По официальным архивным документам: 40 убитых, около 50 раненых.","[Б-66]"],
 radius:["Радиус разрушений","Мощность детонации такова, что в радиусе сотен метров в зданиях выбило все стёкла.","[Б-66]"],
 photo:["Фототочки июня 1907","Серебряно-желатиновые снимки сделаны в дни теракта с северо-западного и юго-восточного углов площади. Пластинки приколоты к плану у своих камер.","[Б-66]"]};
 var PLATES=[
 {f:"p1.jpg",cap:"Пластинка 1 · «Тифлисъ. Эриванская площадь и гора Св. Давида»",c:"<b>«Тифлисъ. Эриванская площадь и гора Св. Давида»</b> — дореволюционная открытка: плата площади с путами конки и извозчиками, справа трамвайная линия, в глубине фронт застройки.",s:"Открытка, частное собрание · 1900-е",pos:{x:3,y:4.5,r:-2.2},h:[
- {x:46,y:80,obj:"konka",t:"Пути и мостовая",n:"Базальтовая мостовая с рельсами конки — плата, по которой шла колонна; состояние покрытия зафиксировано снимками 1907 г.",s:"[Б-66]"},
+ {x:46,y:80,obj:"konka",t:"Пути и мостовая",n:"Базальтовая мостовая с рельсами конки — плата, по которой шла колонна; состояние покрытия зафиксировано снимками 1907 г. и серией снимков мощения (см. «Фотодокументы» ниже).",s:"[Б-66]"},
  {x:36,y:44,obj:"bazaar",t:"Фронт застройки площади",n:"Торговые ряды и магазины по периметру: у них рассредоточилась группа Камо.",s:"[Б-66]"},
  {x:86,y:56,obj:"konka",t:"Трамвайная линия",n:"Вагоны справа: к концу 1900-х конку вытесняет электрический трамвай — рельсы те же оси площади.",s:"[Б-66]"},
  {x:30,y:16,obj:"square",t:"Гора Св. Давида",n:"Мтацминда в дымке — постоянный ориентир открытых снимков площади: по нему определяется точка съёмки.",s:"Подпись открытки"}]},
@@ -471,12 +479,12 @@ var PLATES=[
  {x:31,y:56,obj:"bazaar",t:"Ранний автомобиль",n:"Присутствие автомобиля датирует кадр позже 1907 г.: снимок показывает среду площади, а не день нападения.",s:"Атрибуция уточняется"},
  {x:52,y:63,obj:"square",t:"Подводы и грузчики",n:"Тягловый транспорт торгового фронта: те же подводы, что застали взрывы на плате.",s:"[Б-66]"}]}];
 var STEPS=[
-["~11:00","Колонна выходит из почтово-телеграфной конторы: фаэтон с казной, дилижанс, конвой казаков и стражников.",["post","column"],.06,0,0],
+["~11:00","Колонна выходит из почтово-телеграфной конторы: фаэтон с казной, дилижанс, конвой казаков и стражников. Время выхода — из секретного расписания, доступ к которому имел Вознесенский.",["post","column"],.06,0,0],
 ["Подход","Наблюдатели на углах и крышах передают сигнал; колонна входит в створ площади.",["fighters","column","konka"],.3,0,0],
 ["Площадь","Группа Камо у торговых рядов и управы готова; колонна на оси конки в центре площади.",["bazaar","uprava","column","square"],.5,0,0],
-["Взрыв","Семь бомб: под ноги коням эскорта и под фаэтон с казной. Эпицентр — середина площади.",["blast","column","fighters"],.62,1,0],
-["Разрушения","Мостовая разворочена до грунта, в радиусе сотен метров выбиты стёкла.",["blast","radius","square"],.62,1,1],
-["После","Деньги захвачены; в тот же день площадь фотографируют серебряно-желатиновыми пластинами.",["photo","bank","post"],1,1,1]];
+["Взрыв","Семь бомб работы Красина — ввезены в город в диване: под ноги коням эскорта и под фаэтон с казной. Эпицентр — середина площади.",["blast","column","fighters"],.62,1,0],
+["Разрушения","Мостовая разворочена до грунта, в радиусе сотен метров выбиты стёкла; по архивам — 40 убитых, около 50 раненых.",["blast","radius","square"],.62,1,1],
+["После","Добыча — 341 000 руб., но серийные номера крупных купюр были известны полиции; размен их в Европе провалился. В тот же день площадь фотографируют пластинами.",["photo","bank","post"],1,1,1]];
 function $(s){return document.querySelector(s)}
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 var state={zoom:1,pin:1,lab:1,speed:1,sep:.22,theme:"paper",grain:true,layers:{build:true,trans:true,attack:true,photo:true},step:-1,lb:-1};
